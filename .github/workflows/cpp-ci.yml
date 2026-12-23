@@ -1,0 +1,30 @@
+name: C++ Core CI
+
+on:
+  push:
+    branches: [ "main", "sprint-1-cpp-core" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up C++ compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Compile First Fit
+        run: g++ -std=c++17 -Wall -Wextra cpp-core/first_fit.cpp -o first_fit
+
+      - name: Compile Best Fit
+        run: g++ -std=c++17 -Wall -Wextra cpp-core/best_fit.cpp -o best_fit
+
+      - name: Compile Worst Fit
+        run: g++ -std=c++17 -Wall -Wextra cpp-core/worst_fit.cpp -o worst_fit
+
+      - name: Compile Next Fit
+        run: g++ -std=c++17 -Wall -Wextra cpp-core/next_fit.cpp -o next_fit
