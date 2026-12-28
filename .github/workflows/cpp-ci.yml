@@ -1,30 +1,38 @@
-name: C++ Core CI
+
+name: MemLab Frontend CI
 
 on:
   push:
-    branches: [ "main", "sprint-1-cpp-core" ]
+    branches:
+      - main
+      - sprint-2-backend
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+
   pull_request:
-    branches: [ "main" ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
 
 jobs:
   build:
+    name: Build Frontend
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up C++ compiler
-        run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Compile First Fit
-        run: g++ -std=c++17 -Wall -Wextra cpp-core/first_fit.cpp -o first_fit
+      - name: Install Dependencies
+        working-directory: frontend
+        run: npm install
 
-      - name: Compile Best Fit
-        run: g++ -std=c++17 -Wall -Wextra cpp-core/best_fit.cpp -o best_fit
-
-      - name: Compile Worst Fit
-        run: g++ -std=c++17 -Wall -Wextra cpp-core/worst_fit.cpp -o worst_fit
-
-      - name: Compile Next Fit
-        run: g++ -std=c++17 -Wall -Wextra cpp-core/next_fit.cpp -o next_fit
+      - name: Build React Application
+        working-directory: frontend
+        run: npm run build
